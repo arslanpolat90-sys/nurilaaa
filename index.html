@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Личный сайт — Игры • История • Советы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#f6f8ff; --bg2:#e9f7ff;
+      --card-bg: rgba(255,255,255,0.85);
+      --accent:#2b6ef6; --accent-dark:#1f4fd6;
+      --muted:#5b6470;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #e8f0ff 0%, #fff7fb 50%, #f2fff6 100%);
+      min-height:100vh; display:flex; justify-content:center; padding:28px; color:#111827;
+    }
+    .wrap{
+      display:grid; grid-template-columns:300px 1fr; max-width:980px; width:100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+      border-radius:18px; box-shadow:0 10px 30px rgba(15,23,42,0.08);
+      min-height:560px; overflow:hidden;
+    }
+    /* Sidebar */
+    .sidebar{
+      padding:26px; background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.12));
+      border-right:1px solid rgba(15,23,42,0.03);
+      display:flex; flex-direction:column; gap:18px;
+      position: relative; z-index:10;
+    }
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(43,110,246,0.18);
+    }
+    .title{font-weight:700;font-size:16px;}
+    .subtitle{font-size:12px;color:var(--muted);}
+    .lang-switch{margin-top:6px; display:flex; gap:8px;}
+    .lang-switch button{
+      flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);
+      background:transparent; cursor:pointer; font-weight:600; z-index:11; position: relative;
+    }
+    .lang-switch button.active{
+      background:linear-gradient(90deg,var(--accent),var(--accent-dark)); color:white; border:none;
+    }
+    .nav{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+    .nav button{
+      text-align:left; padding:12px 14px; border-radius:10px; border:0;
+      background:transparent; cursor:pointer; font-weight:600; color:#111827;
+      transition:all .18s; z-index:11; position: relative;
+    }
+    .nav button:hover{transform:translateX(4px);}
+    .nav button.active{
+      background:linear-gradient(90deg, rgba(43,110,246,0.12), rgba(31,79,214,0.06));
+      color:var(--accent-dark);
+    }
+    .contacts{margin-top:auto; padding-top:6px; border-top:1px dashed rgba(15,23,42,0.04);}
+    .contact-link{
+      display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px;
+      text-decoration:none; color:inherit; z-index:11; position: relative;
+    }
+    .contact-link .ico{
+      width:34px;height:34px;border-radius:8px;background:rgba(15,23,42,0.06);
+      display:flex; align-items:center; justify-content:center; font-weight:700;
+    }
+    .small{font-size:12px;color:var(--muted);}
+    /* Content area */
+    .content{
+      padding:28px; position:relative; display:flex; flex-direction:column; gap:14px;
+      overflow:auto; min-height:520px; z-index:1;
+    }
+    .card{
+      background:var(--card-bg); border-radius:12px; padding:18px;
+      box-shadow:0 6px 20px rgba(15,23,42,0.03);
+    }
+    h1,h2{margin:0} h1{font-size:20px} h2{font-size:16px;margin-bottom:8px;color:var(--accent-dark);}
+    p{color:#29303b;line-height:1.5;margin:8px 0;}
+    .links a{display:inline-block;margin-right:10px;color:var(--accent);text-decoration:none;font-weight:600;}
+    @media(max-width:880px){
+      .wrap{grid-template-columns:1fr; max-width:760px;}
+      .sidebar{flex-direction:row; gap:10px; padding:12px; overflow:auto;}
+      .nav{flex-direction:row; gap:6px; flex-wrap:wrap;}
+      .content{padding:14px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">А</div>
+        <div>
+          <div class="title" id="brand-title">Арс — сайт</div>
+          <div class="subtitle" id="brand-sub">Игры • История • Советы</div>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-kz" class="active">Қазақша</button>
+        <button id="btn-ru">Русский</button>
+      </div>
+      <nav class="nav">
+        <button data-section="games" class="active">Игры / Ойындар</button>
+        <button data-section="history">История / Тарих</button>
+        <button data-section="about">О себе / Өзі жайлы</button>
+        <button data-section="advice">Совет подросткам / Кеңес</button>
+        <button data-section="words">Красивые слова / Әдемі сөздер</button>
+        <button data-section="facts">Красивые факты / Қызықты фактілер</button>
+      </nav>
+      <div class="contacts">
+        <div class="small">Контакты / Байланыс</div>
+        <a class="contact-link" href="https://instagram.com/bo1atoov_017" target="_blank">
+          <div class="ico">IG</div>
+          <div>
+            <div style="font-weight:700">bo1atoov_017</div>
+            <div class="small">Instagram</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://wa.me/77718844385" target="_blank">
+          <div class="ico">WA</div>
+          <div>
+            <div style="font-weight:700">+7 771 884 4385</div>
+            <div class="small">WhatsApp</div>
+          </div>
+        </a>
+      </div>
+    </aside>
+    <section class="content">
+      <div class="card" id="section-card">
+        <h1 id="main-title">Игры</h1>
+        <h2 id="main-sub">Подборка интересных бесплатных игр</h2>
+        <div id="main-body">
+          <p>Здесь будет список и описание игр. Нажимай другие кнопки, чтобы увидеть историю, советы и т.д.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const texts={
+      ru:{brandTitle:"Арс — сайт", brandSub:"Игры • История • Советы",
+        sections:{
+          games:{title:"Игры", sub:"Подборка интересных бесплатных игр", body:"<p>INSIDE и похожие игры...</p>"},
+          history:{title:"История про казахов", sub:"Коротко о важном", body:"<p>Казахский народ — тюркский народ с богатой культурой...</p>"},
+          about:{title:"О себе", sub:"Место для биографии", body:"<p>Меня зовут Арс...</p>"},
+          advice:{title:"Совет подросткам", sub:"Полезные рекомендации", body:"<p>Учись маленькими шагами...</p>"},
+          words:{title:"Красивые слова", sub:"Слова и выражения", body:"<p>Сияние надежды, Тыныштық, Верность и честь</p>"},
+          facts:{title:"Красивые факты", sub:"Интересные и вдохновляющие", body:"<p>Казахстан — большая страна...</p>"}
+        },
+        contactsNote:'<p class="small">Контакты: Instagram <a href="https://instagram.com/bo1atoov_017" target="_blank">bo1atoov_017</a>, WhatsApp <a href="https://wa.me/77718844385" target="_blank">+7 771 884 4385</a></p>'
+      },
+      kz:{brandTitle:"Арс — сайт", brandSub:"Ойындар • Тарих • Кеңес",
+        sections:{
+          games:{title:"Ойындар", sub:"Қызықты тегін ойындар тізімі", body:"<p>INSIDE сияқты ойындар...</p>"},
+          history:{title:"Қазақтар туралы тарих", sub:"Қысқаша маңызды мәліметтер", body:"<p>Қазақ халқы — түркі тектес халық...</p>"},
+          about:{title:"Өзің туралы", sub:"Өмірбаянға арналған орын", body:"<p>Менің атым Арс...</p>"},
+          advice:{title:"Жасөспірімдерге кеңес", sub:"Пайдалы ұсыныстар", body:"<p>Кішкене қадамдармен үйрен...</p>"},
+          words:{title:"Әдемі сөздер", sub:"Сөздер мен тіркестер", body:"<p>Үміт нұры, Тыныштық, Адалдық пен абырой</p>"},
+          facts:{title:"Қызықты фактілер", sub:"Шығарымды және шабыттандыратын", body:"<p>Қазақстан — әлемдегі ең үлкен елдердің бірі...</p>"}
+        },
+        contactsNote:'<p class="small">Контакттар: Instagram <a href="https://instagram.com/bo1atoov_017" target="_blank">bo1atoov_017</a>, WhatsApp <a href="https://wa.me/77718844385" target="_blank">+7 771 884 4385</a></p>'
+      }
+    };
+
+    let lang='ru';
+    const btnKz=document.getElementById('btn-kz');
+    const btnRu=document.getElementById('btn-ru');
+    const navButtons=document.querySelectorAll('.nav button');
+    const mainTitle=document.getElementById('main-title');
+    const mainSub=document.getElementById('main-sub');
+    const mainBody=document.getElementById('main-body');
+    const brandTitle=document.getElementById('brand-title');
+    const brandSub=document.getElementById('brand-sub');
+
+    function renderSection(key){
+      const sec=texts[lang].sections[key];
+      mainTitle.innerHTML=sec.title;
+      mainSub.innerHTML=sec.sub;
+      mainBody.innerHTML=sec.body + texts[lang].contactsNote;
+      navButtons.forEach(b=>b.classList.toggle('active', b.dataset.section===key));
+    }
+
+    function setLang(l){
+      lang=l;
+      btnKz.classList.toggle('active', l==='kz');
+      btnRu.classList.toggle('active', l==='ru');
+      brandTitle.textContent=texts[lang].brandTitle;
+      brandSub.textContent=texts[lang].brandSub;
+      const active=document.querySelector('.nav button.active')||document.querySelector('.nav button[data-section="games"]');
+      renderSection(active.dataset.section);
+    }
+
+    btnKz.addEventListener('click',()=>setLang('kz'));
+    btnRu.addEventListener('click',()=>setLang('ru'));
+    navButtons.forEach(b=>b.addEventListener('click',()=>renderSection(b.dataset.section)));
+
+    renderSection('games');
+  </script>
+</body>
+</html>
